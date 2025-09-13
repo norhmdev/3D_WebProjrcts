@@ -1,0 +1,38 @@
+#loading {
+  position: absolute;
+  top: 40px;
+  left: 10px;
+  color: #4caf50;
+  font-size: 18px;
+  z-index: 2;
+  display: none;
+}
+body {
+  margin: 0;
+  overflow: hidden;
+}
+#info {
+  position: absolute;
+  top: 10px;
+  left: 10px;
+  color: #000000;
+  z-index: 1;
+}
+
+#statebar {
+  position: absolute;
+  top: 40px;
+  left: 10px;
+  width: 300px;
+  height: 20px;
+  background: #9466f8;
+  border-radius: 10px;
+  overflow: hidden;
+  z-index: 2;
+}
+#statebar-fill {
+  height: 100%;
+  width: 0%;
+  background: #0a1fc3;
+  transition: width 0.2s;
+}
