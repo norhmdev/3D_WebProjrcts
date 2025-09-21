@@ -6,7 +6,11 @@
   <link rel="stylesheet" href="style.css">
 </head>
 <body>
+  
   <div id="sidebar">
+    <button id="upload-btn">Carregar GLB</button> <!-- Botão visível para o usuário -->
+    <input type="file" id="file-input" accept=".glb" style="display:none"> <!-- Input oculto que abre o seletor de arquivos -->
+
     <div id="info">Arraste para rodar, redimensione a janela para ajustar.</div>
     <div id="loading">Loading... <span id="loading-pct">0%</span></div>
     <div id="tree-container"></div>

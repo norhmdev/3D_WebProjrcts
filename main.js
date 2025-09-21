@@ -18,6 +18,9 @@ import { GLTFLoader } from 'three/examples/jsm/loaders/GLTFLoader.js'; // Import
 import { OrbitControls } from 'three/examples/jsm/controls/OrbitControls.js'; // Importa controles de órbita para navegação 3D
 import { buildHierarchyTree } from './tree.js'; // Importa função para construir a árvore hierárquica
 import { highlightObject, clearHighlights } from './highlight.js'; // Importa funções para destacar e limpar destaques no modelo
+import { DRACOLoader } from 'three/examples/jsm/loaders/DRACOLoader.js';
+import { ARButton } from 'three/examples/jsm/webxr/ARButton.js';
+
 
 const scene = new THREE.Scene(); // Cria uma nova cena 3D
 scene.background = new THREE.Color(0xfffffff); // Define a cor de fundo da cena
@@ -42,12 +45,18 @@ const controls = new OrbitControls(camera, renderer.domElement); // Cria control
 controls.target.set(0, 1, 0); // Define o alvo dos controles de órbita
 controls.update(); // Atualiza os controles
 
-
+const dracoLoader = new DRACOLoader();
+dracoLoader.setDecoderPath('/libs/draco/'); // Ajuste o caminho conforme sua estrutura de pastas
 const loader = new GLTFLoader(); // Cria um loader para arquivos GLTF/GLB
-
+loader.setDRACOLoader(dracoLoader); // Associa o DRACOLoader ao GLTFLoader
 // Função para carregar GLB de um arquivo local
 function loadGLBFile(file) { // Função que carrega um arquivo GLB selecionado
   const reader = new FileReader(); // Cria um FileReader para ler o arquivo
+  renderer.xr.enabled = true; // habilita suporte WebXR (VR/AR)
+  document.body.appendChild(ARButton.createButton(renderer)); // Adiciona botão AR ao corpo do documento
+ setupAR(); // Prepara AR com mira e interação
+
+ 
   reader.onload = function(e) { // Quando o arquivo for lido
     loader.parse(e.target.result, '', (gltf) => { // Faz o parse do GLB usando o loader
   const root = gltf.scene || gltf.scenes[0]; // Obtém a cena raiz do GLB
@@ -164,7 +173,29 @@ window.addEventListener('drop', (e) => { // Listener para soltar arquivo
     }
   }
 });
+// Adiciona um listener de clique no botão "Carregar GLB"
+document.getElementById('upload-btn').addEventListener('click', () => {
+  // Simula um clique no input de arquivo oculto
+  // Isso faz abrir o explorador de arquivos (desktop) ou file picker (celular)
+  document.getElementById('file-input').click();
+});
 
+// Adiciona um listener para quando um arquivo for escolhido no input
+document.getElementById('file-input').addEventListener('change', (e) => {
+  // Verifica se o usuário selecionou pelo menos um arquivo
+  if (e.target.files.length > 0) {
+    // Pega o primeiro arquivo da lista (mesma lógica do drag-and-drop)
+    const file = e.target.files[0];
+    // Verifica se a extensão é .glb (ignora maiúsculas/minúsculas)
+    if (file.name.toLowerCase().endsWith('.glb')) {
+      // Chama a função já existente que carrega o arquivo GLB
+      loadGLBFile(file);
+    } else {
+      // Mostra alerta caso o arquivo não seja GLB
+      alert('Por favor, selecione um arquivo .glb');
+    }
+  }
+});
 window.addEventListener('resize', () => { // Listener para redimensionamento da janela
   const mainCanvasDiv = document.getElementById('main-canvas'); // Pega o canvas
   if (mainCanvasDiv) {
@@ -174,8 +205,96 @@ window.addEventListener('resize', () => { // Listener para redimensionamento da 
   }
 });
 
-function animate() { // Função de animação
+
+renderer.setAnimationLoop(function () {
+  renderer.render(scene, camera);
+});
+
+
+
+/* function animate() { // Função de animação
   requestAnimationFrame(animate); // Chama a si mesma recursivamente
   renderer.render(scene, camera); // Renderiza a cena
 }
-animate(); // Inicia a animação
+animate(); // Inicia a animação */
+
+
+
+
+
+let reticle;
+let controller;
+
+function setupAR() {
+  // === 1. Cria o Reticle (Mira no chão)
+  const geometry = new THREE.RingGeometry(0.1, 0.15, 32).rotateX(-Math.PI / 2);
+  const material = new THREE.MeshBasicMaterial({ color: 0x00ff00 });
+  reticle = new THREE.Mesh(geometry, material);
+  reticle.matrixAutoUpdate = false;
+  reticle.visible = false;
+  scene.add(reticle);
+
+  // === 2. Controlador AR
+  controller = renderer.xr.getController(0);
+
+  controller.addEventListener('select', () => {
+    if (!window.currentGLBRoot) return;
+
+    const tempMatrix = new THREE.Matrix4();
+    tempMatrix.identity().extractRotation(controller.matrixWorld);
+
+    const raycaster = new THREE.Raycaster();
+    raycaster.ray.origin.setFromMatrixPosition(controller.matrixWorld);
+    raycaster.ray.direction.set(0, 0, -1).applyMatrix4(tempMatrix); // Aponta para frente
+
+    // Raycast para verificar se tocou em alguma parte do modelo
+    const intersects = raycaster.intersectObject(window.currentGLBRoot, true);
+
+    if (intersects.length > 0) {
+      const selectedObj = intersects[0].object;
+
+      clearHighlights(scene); // Limpa destaques anteriores
+      highlightObject(selectedObj, scene); // Destaca objeto tocado
+
+      // Atualiza árvore HTML
+      document.querySelectorAll('.tree-node.selected').forEach(el => el.classList.remove('selected'));
+      const node = document.querySelector(`.tree-node[data-uuid="${selectedObj.uuid}"]`);
+      if (node) node.classList.add('selected');
+    } else if (reticle.visible) {
+      // Caso não tenha tocado no modelo, mas clicou no chão (reticle), posiciona um clone
+      const modelClone = window.currentGLBRoot.clone();
+      modelClone.position.setFromMatrixPosition(reticle.matrix);
+      scene.add(modelClone);
+    }
+  });
+
+  scene.add(controller);
+
+  // === 3. Inicia animação e detecção de superfície ao entrar na sessão AR
+  renderer.xr.addEventListener('sessionstart', async () => {
+    const session = renderer.xr.getSession();
+    const viewerSpace = await session.requestReferenceSpace('viewer');
+    const referenceSpace = await session.requestReferenceSpace('local');
+
+    const hitTestSource = await session.requestHitTestSource({ space: viewerSpace });
+
+    renderer.setAnimationLoop((timestamp, frame) => {
+      if (frame) {
+        const hitTestResults = frame.getHitTestResults(hitTestSource);
+        if (hitTestResults.length > 0) {
+          const hit = hitTestResults[0];
+          const pose = hit.getPose(referenceSpace);
+          reticle.visible = true;
+          reticle.matrix.fromArray(pose.transform.matrix);
+        } else {
+          reticle.visible = false;
+        }
+      }
+
+      // Mantém orbit controls funcionando fora do AR (não afeta no modo AR)
+      controls.update();
+      renderer.render(scene, camera);
+    });
+  });
+}
+
