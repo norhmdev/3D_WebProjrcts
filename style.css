@@ -1,38 +1,103 @@
-#loading {
-  position: absolute;
-  top: 40px;
-  left: 10px;
-  color: #4caf50;
-  font-size: 18px;
-  z-index: 2;
-  display: none;
-}
 body {
   margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+  width: 100vw;
+  height: 100vh;
+  display: flex;
+  flex-direction: row;
   overflow: hidden;
 }
-#info {
-  position: absolute;
-  top: 10px;
-  left: 10px;
-  color: #000000;
-  z-index: 1;
+#sidebar {
+  width: 320px;
+  height: 100vh;
+  background: #f7f7f7;
+  border-right: 1px solid #ddd;
+  padding: 16px 8px 8px 16px;
+  box-sizing: border-box;
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+  overflow: hidden;
+}
+#tree-container {
+  flex: 1;
+  overflow-y: auto;
+  margin-top: 16px;
+  font-family: monospace;
+  font-size: 15px;
+  height: 80vh;
+  max-height: 80vh;
+  min-height: 200px;
+  border: 1px solid #e0e0e0;
+  border-radius: 6px;
+  background: #fff;
+  padding: 8px;
+  box-sizing: border-box;
+}
+/* Estilo para cada nó da árvore */
+.tree-node {
+  position: relative;
+  padding: 2px 4px 2px 20px;
+  border-radius: 4px;
+  margin: 2px 0;
+  transition: background 0.2s;
+}
+.selected {
+  background: #093f7a;
+}
+.tree-node:hover {
+  background: #e6f0ff;
 }
 
-#statebar {
-  position: absolute;
-  top: 40px;
-  left: 10px;
-  width: 300px;
-  height: 20px;
-  background: #9466f8;
-  border-radius: 10px;
-  overflow: hidden;
-  z-index: 2;
+/* Nó selecionado */
+.tree-node.selected {
+  background: #90ee90;
+  color: #222;
 }
-#statebar-fill {
+
+/* Rótulo do nó */
+.tree-label {
+  font-weight: 500;
+  color: #333;
+}
+
+/* Botão de expandir/recolher */
+.tree-toggle {
+  position: absolute;
+  left: 2px;
+  top: 4px;
+  font-size: 13px;
+  color: #0074d9;
+  user-select: none;
+  transition: color 0.2s;
+}
+.tree-toggle:hover {
+  color: #005fa3;
+}
+
+/* Subárvore (ul) */
+#tree-container ul {
+  list-style: none;
+  margin-left: 12px;
+  padding-left: 10px;
+  border-left: 1px dashed #c0c0c0;
+}
+/* Ajuste para proporção correta do canvas */
+#main-canvas {
+  flex: 1;
   height: 100%;
-  width: 0%;
-  background: #0a1fc3;
-  transition: width 0.2s;
+  background: #fff;
+  position: relative;
+  overflow: hidden;
+}
+canvas {
+  position: absolute;
+  left: 0;
+  top: 0;
+  width: 100% !important;
+  height: 100% !important;
+  display: block;
+  background: #fff;
+  z-index: 2;
 }
