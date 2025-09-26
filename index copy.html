@@ -1,0 +1,39 @@
+<!DOCTYPE html>
+<html lang="pt">
+
+<head>
+  <meta charset="UTF-8">
+  <title>PDF + GLB Viewer</title>
+  <link rel="stylesheet" href="css/style.css">
+</head>
+
+<body>
+
+  <!-- ===============================
+       Container principal do PDF
+       =============================== -->
+  <div id="pdf-container">
+    <canvas id="pdf-canvas"></canvas> <!-- Canvas onde o PDF será renderizado -->
+    <div id="pdf-controls">
+      <button id="prev-page-btn">Anterior</button>
+      <span id="page-indicator">1/1</span> <!-- Indicador de página atual -->
+      <button id="next-page-btn">Próxima</button>
+      <button id="open-3d-btn">Abrir 3D</button> <!-- Botão para abrir GLB -->
+    </div>
+  </div>
+
+  <!-- ===============================
+       Modal do 3D
+       =============================== -->
+  <div id="modal-3d" style="display:none;"> <!-- Inicialmente oculto -->
+    <button id="close-3d-btn">Fechar</button>
+    <div id="glb-canvas"></div> <!-- Container do Three.js -->
+  </div>
+
+  <!-- Scripts -->
+  <script type="module" src="js/pdfViewer.js"></script> <!-- PDF.js logic -->
+  <script type="module" src="js/glbViewer.js"></script> <!-- Three.js logic -->
+  <script type="module" src="js/main.js"></script> <!-- Inicialização e integração -->
+</body>
+
+</html>

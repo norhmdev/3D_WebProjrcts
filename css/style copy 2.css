@@ -1,0 +1,214 @@
+/* ============================
+   style.css - estilos do projeto
+   ============================ */
+
+/* ----------------------------
+   Reset / base
+   ---------------------------- */
+* {
+  box-sizing: border-box; /* evita surprises com padding/width */
+}
+
+/* Corpo da página: ocupa toda a altura e centraliza conteúdo */
+body {
+  margin: 0;
+  font-family: Arial, Helvetica, sans-serif;
+  min-height: 100vh;
+  display: flex;
+  flex-direction: column;
+  background: #f5f6f8; /* fundo leve */
+}
+html,
+body {
+  margin: 0;
+  padding: 0;
+  height: 100%;
+  font-family: Arial, Helvetica, sans-serif;
+  background: #f5f6f8;
+  overflow: hidden;
+  /* evita scroll da viewport */
+  display: flex;
+  flex-direction: column;
+}
+
+
+/* Canvas do PDF */
+#pdf-canvas {
+  width: 100%;
+  height: auto;
+  max-height: 100%;
+  /* nunca ultrapassa container */
+  display: block;
+  border: 1px solid #ccc;
+  background: #fff;
+}
+/* ----------------------------
+   Container do PDF
+   ---------------------------- */
+#pdf-container {
+  flex: 1 1 auto;
+    /* ocupa todo o espaço disponível */
+    padding: 12px;
+    width: 100%;
+    max-height: calc(100vh - 00px);
+    /* ajusta espaço para footer e margens */
+    background: #fff;
+    border: 1px solid #ddd;
+    border-radius: 6px;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    /* centraliza verticalmente se PDF menor */
+    overflow: auto;
+    /* scroll interno só se necessário */
+    box-sizing: border-box;
+}
+
+/* Canvas do PDF: ocupa largura do container mantendo proporção */
+#pdf-canvas {
+  width: auto;
+    /* não força largura */
+    height: 100%;
+    /* escala até a altura do container */
+    max-width: 100%;
+    /* não ultrapassa a largura do container */
+    max-height: 100%;
+    /* não ultrapassa a altura do container */
+    display: block;
+    border: 1px solid #ccc;
+    background: #fff;
+    margin: 0 auto;
+    /* centraliza horizontalmente */
+}
+
+/* ----------------------------
+   Controles do PDF (footer)
+   ---------------------------- */
+#pdf-controls {
+  width: 680px;                /* manter alinhamento com pdf-container */
+  max-width: calc(100% - 40px);
+  margin: 0 auto 24px auto;    /* centraliza abaixo do container */
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  gap: 10px;                   /* espaço entre botões */
+  padding: 8px 12px;
+  background: transparent;
+}
+#pdf-controls {
+  position:absolute;
+  /* Fixa na tela */
+  bottom: 0;
+  /* Alinha na parte inferior */
+  left: 50%;
+  /* Centraliza horizontalmente */
+  transform: translateX(-50%);
+  /* Ajusta para o centro */
+
+  width: 350px;
+  /* manter alinhamento com pdf-container */
+  max-width: calc(100% - 40px);
+  margin: 0 auto;
+  /* Remove a margem inferior */
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  gap: 10px;
+  /* espaço entre botões */
+  padding: 8px 12px;
+  background: rgba(255, 255, 255, 0.9);
+  /* leve fundo para visibilidade */
+  box-shadow: 0 -2px 8px rgba(0, 0, 0, 0.1);
+  /* sombra sutil para destaque */
+  z-index: 1000;
+  /* Garante que fique acima de outros elementos */
+
+  background-color: rgba(255, 255, 255, 0.507);
+}
+/* Botões padrão */
+#pdf-controls button {
+  padding: 8px 12px;
+  border-radius: 4px;
+  border: 1px solid #bbb;
+  background: #fff;
+  cursor: pointer;
+  font-size: 14px;
+}
+
+/* Botão Ver 3D com destaque */
+#open-3d-btn {
+  margin-left: 18px;
+  background: #2b7cff;
+  color: rgb(0, 0, 0);
+  border-color: #1f5ecc;
+}
+
+/* Indicador de página */
+#page-indicator {
+  font-weight: 600;
+  font-size: 14px;
+}
+
+/* ----------------------------
+   Modal 3D (cover)
+   ---------------------------- */
+/* .modal-hidden mantém oculto; .modal-open para mostrar */
+#modal-3d {
+  position: fixed;
+  inset: 0;                    /* top:0; left:0; right:0; bottom:0 */
+  display: none;               /* hidden by default */
+  justify-content: center;
+  align-items: center;
+  background: rgba(0, 0, 0, 0.8);
+  z-index: 9999;
+}
+
+/* Classe para abrir o modal via JS (alternativa ao style.display) */
+.modal-open {
+  display: flex !important;
+}
+
+/* Botão close (no canto superior direito) */
+.modal-close-btn {
+  position: absolute;
+  top: 16px;
+  right: 16px;
+  padding: 8px 12px;
+  background: #ff5757;
+  color: #fff;
+  border: none;
+  cursor: pointer;
+  border-radius: 6px;
+  font-weight: 600;
+}
+
+/* Mensagem dentro do modal (quando não há mapping) */
+#glb-message {
+  color: #fff;
+  margin-bottom: 12px;
+  font-size: 16px;
+  text-align: center;
+  min-height: 20px; /* mantém espaço quando vazio */
+}
+
+/* Container onde o glbViewer injeta o canvas do three.js */
+#glb-canvas {
+  width: 85%;
+  height: 75%;
+  background: #111;
+  border-radius: 8px;
+  overflow: hidden;
+  display: block;
+  box-shadow: 0 8px 30px rgba(0,0,0,0.6);
+}
+
+/* Responsividade: modal e containers menores em telas pequenas */
+@media (max-width: 800px) {
+  #pdf-container, #pdf-controls {
+    width: calc(100% - 24px);
+  }
+  #glb-canvas {
+    width: 95%;
+    height: 70%;
+  }
+}

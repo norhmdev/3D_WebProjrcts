@@ -3,6 +3,8 @@
     "dev": "vite"
   },
   "dependencies": {
+    "pdfjs-dist": "^5.4.149",
+    "swiper": "^12.0.2",
     "three": "^0.180.0"
   },
   "devDependencies": {

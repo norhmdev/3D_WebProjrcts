@@ -1,22 +1,59 @@
 <!DOCTYPE html>
 <html lang="pt">
-<head>
-  <meta charset="UTF-8">
-  <title>Carregar GLB com Three.js</title>
-  <link rel="stylesheet" href="style.css">
-</head>
-<body>
-  
-  <div id="sidebar">
-    <button id="upload-btn">Carregar GLB</button> <!-- Botão visível para o usuário -->
-    <input type="file" id="file-input" accept=".glb" style="display:none"> <!-- Input oculto que abre o seletor de arquivos -->
 
-    <div id="info">Arraste para rodar, redimensione a janela para ajustar.</div>
-    <div id="loading">Loading... <span id="loading-pct">0%</span></div>
-    <div id="tree-container"></div>
+<head>
+  <meta charset="UTF-8" />
+  <title>PDF + 3D Viewer</title>
+
+  <!-- Liga o ficheiro CSS externo (certifica-te que existe em /css/style.css) -->
+  <link rel="stylesheet" href="/css/style.css">
+</head>
+
+<body>
+
+  <!-- ============================
+       Área do PDF (container)
+       ============================ -->
+  <!-- Nota: o id do canvas é "pdf-canvas" para ser consistente com pdfViewer.js -->
+  <div id="pdf-container">
+    <!-- <canvas id="pdf-canvas"></canvas> --> <!-- Canvas onde o PDF será renderizado -->
+    <!-- ============================
+           Barra de controlo do PDF
+           ============================ -->
+    <div id="pdf-controls">
+      <!-- <button id="prev-page-btn" type="button">Anterior</button> --> <!-- botão anterior -->
+      <!-- <span id="page-indicator">0/0</span>  --><!-- indicador página atual/total -->
+      <!-- <button id="next-page-btn" type="button">Próxima</button> --> <!-- botão próxima -->
+      <!-- <button id="open-3d-btn" type="button">Ver 3D</button> --> <!-- abre modal 3D -->
+    </div>
   </div>
-  <div id="main-canvas"></div>
-  <script type="module" src="main.js"></script>
+
+  
+
+  <!-- ============================
+       Modal 3D
+       ============================ -->
+  <!-- Começa oculto; o pdfViewer.js mostra quando houver modelo -->
+  <div id="modal-3d" class="modal-hidden">
+    <button id="close-3d-btn" type="button" class="modal-close-btn">Fechar</button>
+    <div id="glb-message" role="status" aria-live="polite"></div> <!-- mensagens quando não há mapping -->
+    <div id="glb-viewer-area">
+     
+      
+      <div id="glb-canvas"></div> <!-- container onde glbViewer injeta o canvas do three.js -->
+      <div id="glb-controls"></div> <!-- controles aqui -->
+    </div>
+    
+  </div>
+
+  <!-- ============================
+       Scripts (Vite resolves /js via root)
+       ============================ -->
+  <!-- <script type="module" src="/js/pdfViewer.js"></script> -->
+  <script type="module" src="/js/glbViewer.js"></script>
+  <script type="module" src="/js/main.js"></script>
+  <script type="module" src="/js/pdfSwiper.js"></script>
+
 </body>
+
 </html>
- 

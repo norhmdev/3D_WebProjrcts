@@ -1,0 +1,46 @@
+/* ==========================
+   Layout básico do PDF
+   ========================== */
+#pdf-container {
+  width: 600px;
+  margin: 20px auto;
+  border: 1px solid #ccc;
+  padding: 10px;
+}
+
+#pdf-canvas {
+  width: 100%;
+  border: 1px solid #999;
+}
+
+#pdf-controls {
+  margin-top: 10px;
+  text-align: center;
+}
+
+#pdf-controls button {
+  margin: 0 5px;
+}
+
+/* ==========================
+   Modal 3D
+   ========================== */
+#modal-3d {
+  position: fixed;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  background: rgba(0, 0, 0, 0.8);
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  z-index: 999;
+}
+
+#glb-canvas {
+  width: 80%;
+  height: 80%;
+  background: #000;
+}

@@ -1,0 +1,40 @@
+[
+    {
+        "id": "COLLAR PINS",
+        "image": "/assets/icons/COLLAR PINS.png",
+        "label": "COLLAR PINS",
+        "targets": [
+            "F733 16B 1032 G 150 SP1"
+        ],
+        "animationClip": "Exploded-View",
+       "overlayText": "COLLAR PINS -  The collar of these special pins limits contact with the terminal when hitting the front face of the connector. It is thus possible to detect bad wire inserts"
+    },
+    {
+        "id": "LEAK TEST",
+        "image": "/assets/icons/LEAK TEST.png",
+        "label": "LEAK TEST",
+        "targets": [
+            "ZU07S",
+            "KQ2R04-06A","B173V2YEB1B2a","EV-5-2a"
+        ],
+        "animationClip": "Exploded-View",
+        "overlayText": "LEAK TEST - The leak test consists of confirming the existence and/or onformity of all the sealing components of the connectors. In this case hrough a pneumatic vacuum system."
+    },{
+        "id": "STANDARD",
+        "image": "/assets/icons/STANDARD.png",
+        "label": "STANDARD",
+        "targets": [
+            "B173V2YEB1B"
+        ],
+        "animationClip": "Exploded-View",
+        "overlayText": "STANDARD - Normally applied in connectors including up to 10 lanes, given that the operator when inserting the connector in the module does not require much effort to overcome the strength of the pins, because the pins are in a fixed block."
+    },
+    {
+        "id": "COLOUR DETETCION",
+        "image": "/assets/icons/COLOUR DETETCION.png",
+        "label": "COLOUR DETETCION",
+        "targets": [],
+        "animationClip": "Exploded-View",
+        "overlayText": "Colour detection - Allows confirming the colours of the components to be checked. In connectors this function allows distinguishing them if they are physically identical. Colour detection is done from a camera or fibre optic that deciphers the colour or pattern of the sample, comparing with the initially programmed data."
+    }
+]
